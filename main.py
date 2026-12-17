@@ -1,12 +1,15 @@
+"""Last Cookie Excuse (revised) — writes the one-liner to /output/entry.txt."""
+
 import os
 
-# Angle: the last cookie fakes being stale so nobody eats it (NOT self-sacrifice).
-TEXT = "The last cookie survived by faking stale \u2014 three days of looking sad, and nobody dares eat it."
+TEXT = "The last cookie survived by faking stale — three days of looking sad, and nobody dares eat it."
+# Revised angle: the cookie survives by playing stale, not by being eaten.
+# One line, no trailing newline, UTF-8 bytes (em dash U+2014 kept verbatim).
 
 def main():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+    with open("/output/entry.txt", "wb") as f:
+        f.write(TEXT.encode("utf-8"))
 
 if __name__ == "__main__":
     main()
